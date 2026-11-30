@@ -10,9 +10,8 @@ from streamlit_folium import st_folium
 import shap
 import matplotlib.pyplot as plt
 
-# ==========================================
 # 1. PAGE CONFIGURATION
-# ==========================================
+
 st.set_page_config(page_title="Baku Smart City AQI",
                    page_icon="🌬️", layout="wide")
 
@@ -31,9 +30,7 @@ FEATURE_COLUMNS = [
     "wind_direction_sin", "wind_direction_cos"
 ]
 
-# ==========================================
 # 2. LOAD MODEL & LIVE API FUNCTIONS
-# ==========================================
 
 
 @st.cache_resource
@@ -103,9 +100,8 @@ def preprocess_features(df):
     return df.dropna().reset_index(drop=True)
 
 
-# ==========================================
 # 3. DATA FETCHING & INFERENCE
-# ==========================================
+
 try:
     raw_data = get_live_data()
 except Exception as e:
@@ -136,9 +132,8 @@ def get_aqi_status(val):
 curr_status, curr_color, _ = get_aqi_status(current_pm25)
 pred_status, pred_color, pred_advice = get_aqi_status(predicted_pm25)
 
-# ==========================================
 # 4. MAIN DASHBOARD (Metrics, Map & Chart)
-# ==========================================
+
 st.markdown("---")
 
 col_metric1, col_metric2 = st.columns(2)
@@ -196,9 +191,8 @@ with col_chart:
                       xaxis_title="", yaxis_title="PM2.5 (µg/m³)")
     st.plotly_chart(fig, use_container_width=True)
 
-# ==========================================
 # 5. EXPLAINABLE AI (SHAP) & SIMULATOR
-# ==========================================
+
 st.markdown("---")
 st.subheader("🔬 Scientific Analysis & Simulation")
 
@@ -272,9 +266,8 @@ with tab2:
             st.warning(
                 "⚠️ The air remains hazardous. High emissions or winter inversion (cold air trapping smog).")
 
-# ==========================================
 # 6. OFFICIAL METHODOLOGY FOOTER
-# ==========================================
+
 with st.expander("ℹ️ Model Architecture & Methodology"):
     st.markdown("""
     - **Target:** PM2.5 concentration (µg/m³) 24 hours ahead, categorized via US EPA / WHO air quality thresholds.
