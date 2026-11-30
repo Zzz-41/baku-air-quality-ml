@@ -15,7 +15,7 @@ A real-time Decision Support System (DSS) that forecasts **PM2.5** air pollution
 | **Physics-Informed XGBoost** | **4.00** | **5.32** | Best accuracy using EWMA & monotonic constraints |
 
 ## 🛠️ Project Structure
-- `my_script.py` — Atmospheric and meteorological dataset merging.
+- `script.py` — Atmospheric and meteorological dataset merging.
 - `feature_engineering.py` — Lag, cyclical, and EWMA feature generation.
 - `train_linear.py` — Chronological RidgeCV baseline with StandardScaler.
 - `train_xgboost.py` — Monotonic XGBoost training and `.json` model export.
