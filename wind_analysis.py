@@ -7,9 +7,7 @@ if "wind_direction" not in df.columns:
     raise ValueError(
         "Column 'wind_direction' is missing! Check feature_engineering.py")
 
-# -------------------------
 # Define Wind Sector
-# -------------------------
 
 
 def wind_sector(degree):
@@ -33,9 +31,7 @@ def wind_sector(degree):
 
 df["wind_sector"] = df["wind_direction"].apply(wind_sector)
 
-# -------------------------
 # Khazri (North) vs Gilavar (South)
-# -------------------------
 
 
 def wind_type(sector):
@@ -49,9 +45,9 @@ def wind_type(sector):
 
 df["wind_type"] = df["wind_sector"].apply(wind_type)
 
-# -------------------------
+
 # Statistical Analysis
-# -------------------------
+
 print("\n=== Wind Impact Analysis on PM2.5 in Baku ===")
 
 strong = df[df["wind_speed"] > 6]
