@@ -17,3 +17,8 @@ for name, (lat, lon) in points.items():
     df = pd.DataFrame(data)
     print(
         f"{name:22s} | Mean PM2.5: {df['pm2_5'].mean():.2f} | Max PM2.5: {df['pm2_5'].max():.2f} | Mean CO: {df['carbon_monoxide'].mean():.1f}")
+
+# Output
+# Caspian Sea (East)     | Mean PM2.5: 5.02 | Max PM2.5: 10.90 | Mean CO: 142.2
+# Baku Center (Coast)    | Mean PM2.5: 6.81 | Max PM2.5: 15.40 | Mean CO: 168.3
+# Inland West (Land)     | Mean PM2.5: 7.44 | Max PM2.5: 19.00 | Mean CO: 150.5
